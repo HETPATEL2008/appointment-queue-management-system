@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | ClinicQueue</title>
+</head>
+<body>
+    <header>
+        <nav aria-label="Main navigation">
+            <a href="../../index.html">ClinicQueue Home</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section aria-labelledby="register-heading">
+            <h1 id="register-heading">Create a Patient Account</h1>
+            <p>Register to use ClinicQueue. Public registration creates a patient account.</p>
+
+            <div id="register-message" role="status" aria-live="polite"></div>
+
+            <form id="register-form" action="#" method="post">
+                <div class="mb-3">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" maxlength="150" autocomplete="email" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" minlength="8" maxlength="15" autocomplete="new-password" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="confirm-password">Confirm password</label>
+                    <input type="password" id="confirm-password" name="confirmPassword" minlength="8" maxlength="15" autocomplete="new-password" required>
+                </div>
+
+                <button type="submit" id="register-submit" class="btn btn-primary">Register</button>
+            </form>
+
+            <p>Already have an account? <a href="login.html">Login</a>.</p>
+        </section>
+    </main>
+
+    <footer>
+        <a href="../../index.html">Back to homepage</a>
+    </footer>
+</body>
+</html>
