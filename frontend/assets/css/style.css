@@ -1,0 +1,1272 @@
+
+/* =========================================================
+   CLINICQUEUE - PROFESSIONAL HEALTHCARE UI
+   One shared stylesheet for all existing HTML pages
+   ========================================================= */
+
+
+/* =========================================================
+   1. DESIGN SYSTEM / CSS VARIABLES
+   ========================================================= */
+
+:root {
+    /* Brand colours */
+    --primary: #173b5e;
+    --primary-dark: #102d49;
+    --primary-light: #eaf1f8;
+
+    --secondary: #159a91;
+    --secondary-dark: #117c75;
+    --secondary-light: #e6f6f4;
+
+    /* Backgrounds */
+    --background: #f4f7fa;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+
+    /* Text */
+    --text: #263746;
+    --text-dark: #172b3a;
+    --muted: #718096;
+    --white: #ffffff;
+
+    /* Status colours */
+    --success: #198754;
+    --success-light: #e8f5ed;
+    --danger: #dc3545;
+    --danger-light: #fcebed;
+    --warning: #d69e2e;
+    --warning-light: #fff8e5;
+
+    /* Borders and shadows */
+    --border: #e2e9ef;
+    --border-dark: #cbd5df;
+
+    --shadow-sm: 0 2px 8px rgba(23, 59, 94, 0.05);
+    --shadow-md: 0 5px 18px rgba(23, 59, 94, 0.08);
+    --shadow-lg: 0 10px 30px rgba(23, 59, 94, 0.12);
+
+    /* Radius */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 20px;
+
+    /* Spacing */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+
+    /* Layout */
+    --container-width: 1200px;
+    --transition: 0.2s ease;
+}
+
+
+/* =========================================================
+   2. RESET AND BASE STYLES
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+
+    color: var(--text);
+    background-color: var(--background);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--primary);
+    font-weight: 650;
+    line-height: 1.3;
+    margin-bottom: var(--space-3);
+}
+
+h1 {
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+
+h2 {
+    font-size: 1.4rem;
+}
+
+h3 {
+    font-size: 1.15rem;
+}
+
+p {
+    color: var(--muted);
+    margin-bottom: var(--space-4);
+}
+
+a {
+    color: var(--secondary-dark);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+a:hover {
+    color: var(--primary);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+::selection {
+    color: var(--white);
+    background: var(--secondary);
+}
+
+:focus-visible {
+    outline: 3px solid rgba(21, 154, 145, 0.35);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   3. COMMON NAVIGATION BAR
+   ========================================================= */
+
+header {
+    width: 100%;
+    min-height: 72px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    padding: 14px 5%;
+    gap: 15px;
+
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+
+    position: relative;
+    z-index: 10;
+}
+
+/* ClinicQueue brand link */
+
+header > a {
+    color: var(--primary);
+    font-size: 1.35rem;
+    font-weight: 750;
+    letter-spacing: -0.4px;
+}
+
+header > a:hover {
+    color: var(--secondary-dark);
+    text-decoration: none;
+}
+
+header > h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 750;
+    color: var(--primary);
+}
+
+/* Navigation container */
+
+header nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+}
+
+/* Navigation links */
+
+header nav > a {
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 8px 0;
+    transition: color var(--transition);
+}
+
+header nav > a:hover {
+    color: var(--secondary-dark);
+    text-decoration: none;
+}
+
+/* Dashboard navigation list */
+
+header nav ul,
+header nav .navbar-nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+header nav li {
+    list-style: none;
+}
+
+header nav li a,
+header nav .nav-link {
+    display: block;
+    padding: 9px 13px;
+
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 550;
+
+    border-radius: var(--radius-sm);
+    transition: background-color var(--transition),
+                color var(--transition);
+}
+
+header nav li a:hover,
+header nav .nav-link:hover {
+    color: var(--secondary-dark);
+    background-color: var(--secondary-light);
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   4. MAIN PAGE LAYOUT
+   ========================================================= */
+
+main {
+    width: 90%;
+    max-width: var(--container-width);
+
+    margin: 36px auto;
+    flex: 1;
+}
+
+/* Bootstrap-compatible container */
+
+main.container {
+    width: 90%;
+    max-width: var(--container-width);
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* Common card design */
+
+section {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    padding: 26px;
+    margin-bottom: 24px;
+
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow var(--transition);
+}
+
+section:hover {
+    box-shadow: var(--shadow-md);
+}
+
+section h1,
+section h2 {
+    margin-bottom: 12px;
+}
+
+section p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   5. HOMEPAGE
+   ========================================================= */
+
+body > main:not(.container) {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-content: start;
+    align-items: stretch;
+    gap: 24px;
+}
+
+/* Homepage hero section */
+
+body > main:not(.container) > section:first-child {
+    min-height: 310px;
+    padding: 45px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background: linear-gradient(
+        120deg,
+        var(--primary-dark),
+        var(--primary)
+    );
+
+    border: none;
+    color: var(--white);
+    box-shadow: var(--shadow-md);
+}
+
+body > main:not(.container) > section:first-child h2 {
+    color: var(--white);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    max-width: 550px;
+}
+
+body > main:not(.container) > section:first-child p {
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 550px;
+}
+
+/* Homepage action links */
+
+body > main:not(.container) > section:first-child a {
+    display: inline-block;
+    width: fit-content;
+
+    padding: 10px 20px;
+    margin-top: 8px;
+
+    border-radius: var(--radius-md);
+    background-color: var(--secondary);
+
+    color: var(--white);
+    font-weight: 650;
+    text-decoration: none;
+
+    transition: background-color var(--transition);
+}
+
+body > main:not(.container) > section:first-child a:hover {
+    background-color: var(--secondary-dark);
+}
+
+/* Homepage about section */
+
+body > main:not(.container) > section:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px;
+}
+
+body > main:not(.container) > section:nth-child(2) h2 {
+    color: var(--secondary-dark);
+}
+
+
+/* =========================================================
+   6. DASHBOARD COMMON DESIGN
+   ========================================================= */
+
+/* Welcome banner */
+
+#welcome {
+    padding: 34px 36px;
+
+    background: linear-gradient(
+        115deg,
+        var(--primary-dark),
+        #285b78
+    );
+
+    border: none;
+    box-shadow: var(--shadow-md);
+}
+
+#welcome h1,
+#welcome h2 {
+    color: var(--white);
+    margin-bottom: 12px;
+}
+
+#welcome p {
+    color: rgba(255, 255, 255, 0.86);
+    max-width: 750px;
+    margin-bottom: 0;
+}
+
+/* Dashboard content cards */
+
+#profile,
+#appointments,
+#availability,
+#queue,
+#queue-status,
+#walk-in,
+#check-in,
+#queue-management,
+#users,
+#clinic,
+#doctors,
+#services,
+#reports {
+    min-height: 145px;
+    position: relative;
+}
+
+/* Card headings */
+
+#profile h2,
+#appointments h2,
+#availability h2,
+#queue h2,
+#queue-status h2,
+#walk-in h2,
+#check-in h2,
+#queue-management h2,
+#users h2,
+#clinic h2,
+#doctors h2,
+#services h2,
+#reports h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Subtle teal accent */
+
+#profile,
+#appointments,
+#availability,
+#queue,
+#queue-status,
+#walk-in,
+#check-in,
+#queue-management,
+#users,
+#clinic,
+#doctors,
+#services,
+#reports {
+    border-top: 3px solid var(--secondary);
+}
+
+/* Dashboard account actions */
+
+section[aria-label="Account actions"] {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    padding: 0;
+    margin-top: 5px;
+}
+
+
+/* =========================================================
+   7. PATIENT DASHBOARD
+   ========================================================= */
+
+body:has(#queue-status) main.container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    align-content: start;
+}
+
+body:has(#queue-status) #welcome,
+body:has(#queue-status) section[aria-label="Account actions"] {
+    grid-column: 1 / -1;
+}
+
+body:has(#queue-status) #profile,
+body:has(#queue-status) #appointments,
+body:has(#queue-status) #queue-status {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   8. DOCTOR DASHBOARD
+   ========================================================= */
+
+body:has(#availability) main.container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    align-content: start;
+}
+
+body:has(#availability) #welcome,
+body:has(#availability) section[aria-label="Account actions"] {
+    grid-column: 1 / -1;
+}
+
+body:has(#availability) #profile,
+body:has(#availability) #availability,
+body:has(#availability) #appointments,
+body:has(#availability) #queue {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   9. RECEPTIONIST DASHBOARD
+   ========================================================= */
+
+body:has(#walk-in) main.container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    align-content: start;
+}
+
+body:has(#walk-in) #welcome,
+body:has(#walk-in) section[aria-label="Account actions"] {
+    grid-column: 1 / -1;
+}
+
+body:has(#walk-in) #appointments,
+body:has(#walk-in) #walk-in,
+body:has(#walk-in) #check-in,
+body:has(#walk-in) #queue-management {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   10. ADMIN DASHBOARD
+   ========================================================= */
+
+body:has(#users) main.container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    align-content: start;
+}
+
+body:has(#users) #welcome,
+body:has(#users) section[aria-label="Account actions"] {
+    grid-column: 1 / -1;
+}
+
+body:has(#users) #users,
+body:has(#users) #clinic,
+body:has(#users) #doctors,
+body:has(#users) #services,
+body:has(#users) #reports {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   11. LOGIN AND REGISTRATION PAGES
+   ========================================================= */
+
+body:has(#login-form),
+body:has(#register-form) {
+    background:
+        radial-gradient(
+            circle at top left,
+            #e5f2f5 0,
+            transparent 40%
+        ),
+        var(--background);
+}
+
+/* Auth header */
+
+body:has(#login-form) header,
+body:has(#register-form) header {
+    justify-content: flex-start;
+    padding-left: 7%;
+}
+
+/* Auth main layout */
+
+body:has(#login-form) main.container,
+body:has(#register-form) main.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+
+    width: 100%;
+    max-width: 100%;
+    padding: 35px 20px;
+    margin: 0 auto;
+}
+
+/* Auth card */
+
+body:has(#login-form) section,
+body:has(#register-form) section {
+    width: 100%;
+    max-width: 490px;
+
+    padding: 38px;
+    margin: 0 auto;
+
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+
+    box-shadow: var(--shadow-lg);
+}
+
+/* Auth headings */
+
+#login-heading,
+#register-heading {
+    text-align: center;
+    font-size: 1.9rem;
+    margin-bottom: 8px;
+}
+
+body:has(#login-form) section > p:first-of-type,
+body:has(#register-form) section > p:first-of-type {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+/* Auth form */
+
+#login-form,
+#register-form {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 25px;
+}
+
+#login-form > div,
+#register-form > div {
+    margin-bottom: 18px;
+}
+
+#login-form + p,
+#register-form + p {
+    margin-top: 24px;
+    margin-bottom: 0;
+    text-align: center;
+}
+
+
+/* =========================================================
+   12. FORMS AND INPUT FIELDS
+   ========================================================= */
+
+form {
+    width: 100%;
+}
+
+form label {
+    display: block;
+    margin-bottom: 7px;
+
+    color: var(--text-dark);
+    font-size: 0.92rem;
+    font-weight: 650;
+}
+
+form input,
+form select,
+form textarea {
+    display: block;
+    width: 100%;
+    min-height: 45px;
+
+    padding: 10px 13px;
+
+    color: var(--text);
+    background-color: var(--surface);
+
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-md);
+
+    outline: none;
+    transition: border-color var(--transition),
+                box-shadow var(--transition);
+}
+
+form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+form input::placeholder,
+form textarea::placeholder {
+    color: #9aa8b5;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(21, 154, 145, 0.12);
+}
+
+form input:disabled,
+form select:disabled,
+form textarea:disabled {
+    background-color: var(--surface-soft);
+    cursor: not-allowed;
+}
+
+form input[type="checkbox"],
+form input[type="radio"] {
+    display: inline-block;
+    width: auto;
+    min-height: auto;
+    margin-right: 7px;
+}
+
+
+/* =========================================================
+   13. BUTTONS
+   ========================================================= */
+
+button,
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+    padding: 10px 20px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+
+    background-color: var(--primary);
+    color: var(--white);
+
+    font-size: 0.92rem;
+    font-weight: 650;
+
+    text-decoration: none;
+    transition: background-color var(--transition),
+                border-color var(--transition);
+}
+
+button:hover,
+.btn:hover {
+    background-color: var(--primary-dark);
+    color: var(--white);
+    text-decoration: none;
+}
+
+/* Primary action buttons */
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+/* Secondary button */
+
+.btn-secondary {
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--secondary-dark);
+}
+
+/* Outline danger button */
+
+.btn-outline-danger {
+    color: var(--danger);
+    background-color: transparent;
+    border: 1px solid var(--danger);
+}
+
+.btn-outline-danger:hover {
+    color: var(--white);
+    background-color: var(--danger);
+}
+
+/* Authentication buttons */
+
+#login-submit,
+#register-submit {
+    width: 100%;
+    min-height: 47px;
+
+    margin-top: 5px;
+
+    color: var(--white);
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+}
+
+#login-submit:hover,
+#register-submit:hover {
+    background-color: var(--secondary-dark);
+    border-color: var(--secondary-dark);
+}
+
+/* Logout button */
+
+#logout-button {
+    color: var(--danger);
+    background-color: var(--danger-light);
+    border: 1px solid #f2c5ca;
+}
+
+#logout-button:hover {
+    color: var(--white);
+    background-color: var(--danger);
+}
+
+
+/* =========================================================
+   14. STATUS AND MESSAGE AREAS
+   ========================================================= */
+
+#login-message,
+#register-message {
+    padding: 0;
+    margin: 10px 0;
+
+    color: var(--danger);
+    font-size: 0.9rem;
+    font-weight: 550;
+}
+
+#login-message:empty,
+#register-message:empty {
+    display: none;
+}
+
+[role="status"]:not(:empty) {
+    padding: 10px 13px;
+    border-radius: var(--radius-sm);
+    background-color: var(--danger-light);
+}
+
+
+/* =========================================================
+   15. TABLE STYLES FOR FUTURE DASHBOARD CONTENT
+   ========================================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--surface);
+    margin: 18px 0;
+}
+
+thead {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+th {
+    padding: 13px 15px;
+    text-align: left;
+    font-weight: 650;
+    color: var(--white);
+}
+
+td {
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+}
+
+tbody tr:hover {
+    background-color: var(--surface-soft);
+}
+
+
+/* =========================================================
+   16. ERROR PAGES - 403 AND 404
+   ========================================================= */
+
+body:has(#error-heading) main.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+    min-height: 65vh;
+}
+
+body:has(#error-heading) section {
+    width: 100%;
+    max-width: 650px;
+
+    padding: 55px 35px;
+    margin: 0 auto;
+
+    text-align: center;
+    box-shadow: var(--shadow-md);
+}
+
+#error-heading {
+    color: var(--danger);
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 18px;
+}
+
+body:has(#error-heading) section p {
+    margin-bottom: 14px;
+}
+
+body:has(#error-heading) section a {
+    display: inline-block;
+    margin-top: 12px;
+
+    padding: 10px 20px;
+
+    color: var(--white);
+    background-color: var(--primary);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+}
+
+body:has(#error-heading) section a:hover {
+    background-color: var(--primary-dark);
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   17. FOOTER
+   ========================================================= */
+
+footer {
+    width: 100%;
+    margin-top: auto;
+    padding: 19px 5%;
+
+    text-align: center;
+    background-color: var(--primary-dark);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+footer p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.88rem;
+}
+
+footer a {
+    color: #d7f3ef;
+    font-size: 0.9rem;
+    font-weight: 550;
+}
+
+footer a:hover {
+    color: var(--white);
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   18. TABLET RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 992px) {
+
+    header {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    header nav {
+        gap: 8px 12px;
+    }
+
+    header nav li a,
+    header nav .nav-link {
+        padding: 8px 10px;
+        font-size: 0.85rem;
+    }
+
+    body > main:not(.container) {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    main,
+    main.container {
+        width: 92%;
+    }
+
+    section {
+        padding: 22px;
+    }
+}
+
+
+/* =========================================================
+   19. MOBILE RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    /* Navigation */
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px 5%;
+        gap: 12px;
+    }
+
+    header nav {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    header nav ul,
+    header nav .navbar-nav {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    header nav li a,
+    header nav .nav-link {
+        padding: 8px 10px;
+    }
+
+    /* Main layout */
+
+    main,
+    main.container {
+        width: 92%;
+        margin: 24px auto;
+    }
+
+    section {
+        padding: 21px;
+        margin-bottom: 18px;
+    }
+
+    /* Homepage */
+
+    body > main:not(.container) {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    body > main:not(.container) > section:first-child {
+        min-height: 260px;
+        padding: 30px 25px;
+    }
+
+    /* Dashboards */
+
+    body:has(#queue-status) main.container,
+    body:has(#availability) main.container,
+    body:has(#walk-in) main.container,
+    body:has(#users) main.container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    body:has(#queue-status) #welcome,
+    body:has(#queue-status) section[aria-label="Account actions"],
+    body:has(#availability) #welcome,
+    body:has(#availability) section[aria-label="Account actions"],
+    body:has(#walk-in) #welcome,
+    body:has(#walk-in) section[aria-label="Account actions"],
+    body:has(#users) #welcome,
+    body:has(#users) section[aria-label="Account actions"] {
+        grid-column: auto;
+    }
+
+    /* Welcome banner */
+
+    #welcome {
+        padding: 26px;
+    }
+
+    /* Authentication */
+
+    body:has(#login-form) main.container,
+    body:has(#register-form) main.container {
+        padding: 28px 18px;
+    }
+
+    body:has(#login-form) section,
+    body:has(#register-form) section {
+        padding: 28px 23px;
+    }
+
+    /* Error pages */
+
+    body:has(#error-heading) section {
+        padding: 38px 22px;
+    }
+
+    /* Tables */
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+
+/* =========================================================
+   20. SMALL MOBILE DEVICES
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    header {
+        padding: 14px 4%;
+    }
+
+    header > a,
+    header > h1 {
+        font-size: 1.25rem;
+    }
+
+    header nav {
+        gap: 8px 13px;
+    }
+
+    header nav > a {
+        font-size: 0.85rem;
+    }
+
+    header nav ul,
+    header nav .navbar-nav {
+        gap: 3px;
+    }
+
+    header nav li a,
+    header nav .nav-link {
+        font-size: 0.82rem;
+        padding: 7px 8px;
+    }
+
+    main,
+    main.container {
+        width: 94%;
+        margin: 18px auto;
+    }
+
+    section {
+        padding: 17px;
+        border-radius: var(--radius-md);
+    }
+
+    h1 {
+        font-size: 1.65rem;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+    }
+
+    body > main:not(.container) > section:first-child {
+        padding: 25px 20px;
+        min-height: 230px;
+    }
+
+    #welcome {
+        padding: 22px 19px;
+    }
+
+    body:has(#login-form) section,
+    body:has(#register-form) section {
+        padding: 25px 19px;
+    }
+
+    #login-heading,
+    #register-heading {
+        font-size: 1.65rem;
+    }
+
+    button,
+    .btn {
+        min-height: 42px;
+        padding: 9px 15px;
+    }
+
+    #login-submit,
+    #register-submit {
+        width: 100%;
+    }
+
+    footer {
+        padding: 16px 12px;
+    }
+}
+
+
+/* =========================================================
+   21. ACCESSIBILITY AND REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
