@@ -1,0 +1,3 @@
+ALTER TABLE users
+    MODIFY COLUMN created_by BIGINT NULL,
+    MODIFY COLUMN last_updated_by BIGINT NULL;
