@@ -32,3 +32,18 @@ server:
   port: 8081
   servlet:
     context-path: /api
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 86400000
+
+app:
+  frontend:
+    allowed-origins:
+      - http://localhost:5500
+
+  cookie:
+    name: accessToken
+    secure: false
+    same-site: Lax
+    path: /api
