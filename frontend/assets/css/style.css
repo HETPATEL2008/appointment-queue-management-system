@@ -1,16 +1,14 @@
-
 /* =========================================================
-   CLINICQUEUE - PROFESSIONAL HEALTHCARE UI
-   One shared stylesheet for all existing HTML pages
+   CLINICQUEUE - SHARED STYLESHEET
+   Week 2: Authentication, Patient Profile and Dashboards
    ========================================================= */
 
 
 /* =========================================================
-   1. DESIGN SYSTEM / CSS VARIABLES
+   1. DESIGN VARIABLES
    ========================================================= */
 
 :root {
-    /* Brand colours */
     --primary: #173b5e;
     --primary-dark: #102d49;
     --primary-light: #eaf1f8;
@@ -19,26 +17,21 @@
     --secondary-dark: #117c75;
     --secondary-light: #e6f6f4;
 
-    /* Backgrounds */
     --background: #f4f7fa;
     --surface: #ffffff;
     --surface-soft: #f8fafc;
 
-    /* Text */
     --text: #263746;
     --text-dark: #172b3a;
     --muted: #718096;
     --white: #ffffff;
 
-    /* Status colours */
     --success: #198754;
     --success-light: #e8f5ed;
     --danger: #dc3545;
     --danger-light: #fcebed;
     --warning: #d69e2e;
-    --warning-light: #fff8e5;
 
-    /* Borders and shadows */
     --border: #e2e9ef;
     --border-dark: #cbd5df;
 
@@ -46,23 +39,11 @@
     --shadow-md: 0 5px 18px rgba(23, 59, 94, 0.08);
     --shadow-lg: 0 10px 30px rgba(23, 59, 94, 0.12);
 
-    /* Radius */
     --radius-sm: 6px;
     --radius-md: 10px;
     --radius-lg: 14px;
     --radius-xl: 20px;
 
-    /* Spacing */
-    --space-1: 4px;
-    --space-2: 8px;
-    --space-3: 12px;
-    --space-4: 16px;
-    --space-5: 20px;
-    --space-6: 24px;
-    --space-8: 32px;
-    --space-10: 40px;
-
-    /* Layout */
     --container-width: 1200px;
     --transition: 0.2s ease;
 }
@@ -105,7 +86,7 @@ h6 {
     color: var(--primary);
     font-weight: 650;
     line-height: 1.3;
-    margin-bottom: var(--space-3);
+    margin-bottom: 12px;
 }
 
 h1 {
@@ -122,7 +103,7 @@ h3 {
 
 p {
     color: var(--muted);
-    margin-bottom: var(--space-4);
+    margin-bottom: 16px;
 }
 
 a {
@@ -133,6 +114,7 @@ a {
 
 a:hover {
     color: var(--primary);
+    text-decoration: underline;
 }
 
 button,
@@ -146,13 +128,9 @@ button {
     cursor: pointer;
 }
 
-ul {
-    padding-left: 20px;
-}
-
 img {
-    max-width: 100%;
     display: block;
+    max-width: 100%;
 }
 
 ::selection {
@@ -167,7 +145,7 @@ img {
 
 
 /* =========================================================
-   3. COMMON NAVIGATION BAR
+   3. HEADER AND NAVIGATION
    ========================================================= */
 
 header {
@@ -190,28 +168,19 @@ header {
     z-index: 10;
 }
 
-/* ClinicQueue brand link */
-
-header > a {
+header > a,
+header > h1 {
     color: var(--primary);
     font-size: 1.35rem;
     font-weight: 750;
     letter-spacing: -0.4px;
+    margin: 0;
 }
 
 header > a:hover {
     color: var(--secondary-dark);
     text-decoration: none;
 }
-
-header > h1 {
-    margin: 0;
-    font-size: 1.5rem;
-    font-weight: 750;
-    color: var(--primary);
-}
-
-/* Navigation container */
 
 header nav {
     display: flex;
@@ -221,22 +190,17 @@ header nav {
     gap: 12px 22px;
 }
 
-/* Navigation links */
-
 header nav > a {
     color: var(--text);
     font-size: 0.92rem;
     font-weight: 600;
     padding: 8px 0;
-    transition: color var(--transition);
 }
 
 header nav > a:hover {
     color: var(--secondary-dark);
     text-decoration: none;
 }
-
-/* Dashboard navigation list */
 
 header nav ul,
 header nav .navbar-nav {
@@ -270,7 +234,8 @@ header nav .nav-link {
 }
 
 header nav li a:hover,
-header nav .nav-link:hover {
+header nav .nav-link:hover,
+header nav .nav-link[aria-current="page"] {
     color: var(--secondary-dark);
     background-color: var(--secondary-light);
     text-decoration: none;
@@ -278,18 +243,15 @@ header nav .nav-link:hover {
 
 
 /* =========================================================
-   4. MAIN PAGE LAYOUT
+   4. MAIN LAYOUT AND COMMON SECTIONS
    ========================================================= */
 
 main {
     width: 90%;
     max-width: var(--container-width);
-
     margin: 36px auto;
     flex: 1;
 }
-
-/* Bootstrap-compatible container */
 
 main.container {
     width: 90%;
@@ -297,8 +259,6 @@ main.container {
     padding-left: 0;
     padding-right: 0;
 }
-
-/* Common card design */
 
 section {
     background-color: var(--surface);
@@ -309,11 +269,6 @@ section {
     margin-bottom: 24px;
 
     box-shadow: var(--shadow-sm);
-    transition: box-shadow var(--transition);
-}
-
-section:hover {
-    box-shadow: var(--shadow-md);
 }
 
 section h1,
@@ -337,8 +292,6 @@ body > main:not(.container) {
     align-items: stretch;
     gap: 24px;
 }
-
-/* Homepage hero section */
 
 body > main:not(.container) > section:first-child {
     min-height: 310px;
@@ -370,8 +323,6 @@ body > main:not(.container) > section:first-child p {
     max-width: 550px;
 }
 
-/* Homepage action links */
-
 body > main:not(.container) > section:first-child a {
     display: inline-block;
     width: fit-content;
@@ -384,16 +335,12 @@ body > main:not(.container) > section:first-child a {
 
     color: var(--white);
     font-weight: 650;
-    text-decoration: none;
-
-    transition: background-color var(--transition);
 }
 
 body > main:not(.container) > section:first-child a:hover {
     background-color: var(--secondary-dark);
+    text-decoration: none;
 }
-
-/* Homepage about section */
 
 body > main:not(.container) > section:nth-child(2) {
     display: flex;
@@ -408,10 +355,8 @@ body > main:not(.container) > section:nth-child(2) h2 {
 
 
 /* =========================================================
-   6. DASHBOARD COMMON DESIGN
+   6. COMMON DASHBOARD STYLES
    ========================================================= */
-
-/* Welcome banner */
 
 #welcome {
     padding: 34px 36px;
@@ -438,8 +383,6 @@ body > main:not(.container) > section:nth-child(2) h2 {
     margin-bottom: 0;
 }
 
-/* Dashboard content cards */
-
 #profile,
 #appointments,
 #availability,
@@ -455,9 +398,8 @@ body > main:not(.container) > section:nth-child(2) h2 {
 #reports {
     min-height: 145px;
     position: relative;
+    border-top: 3px solid var(--secondary);
 }
-
-/* Card headings */
 
 #profile h2,
 #appointments h2,
@@ -477,26 +419,6 @@ body > main:not(.container) > section:nth-child(2) h2 {
     gap: 10px;
 }
 
-/* Subtle teal accent */
-
-#profile,
-#appointments,
-#availability,
-#queue,
-#queue-status,
-#walk-in,
-#check-in,
-#queue-management,
-#users,
-#clinic,
-#doctors,
-#services,
-#reports {
-    border-top: 3px solid var(--secondary);
-}
-
-/* Dashboard account actions */
-
 section[aria-label="Account actions"] {
     background: transparent;
     border: none;
@@ -504,29 +426,47 @@ section[aria-label="Account actions"] {
 
     padding: 0;
     margin-top: 5px;
+    margin-bottom: 0;
 }
 
 
 /* =========================================================
-   7. PATIENT DASHBOARD
+   7. PATIENT DASHBOARD - WEEK 2
+   Vertically stacked content sections
    ========================================================= */
 
-body:has(#queue-status) main.container {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
-    align-content: start;
+.patient-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
 }
 
-body:has(#queue-status) #welcome,
-body:has(#queue-status) section[aria-label="Account actions"] {
-    grid-column: 1 / -1;
+/* Keep each patient dashboard section full width */
+
+.patient-dashboard > section {
+    width: 100%;
+    margin-bottom: 22px;
 }
 
-body:has(#queue-status) #profile,
-body:has(#queue-status) #appointments,
-body:has(#queue-status) #queue-status {
-    margin-bottom: 0;
+/* Welcome section */
+
+.patient-dashboard #welcome {
+    width: 100%;
+}
+
+/* Profile, Appointments and Queue Status */
+
+.patient-dashboard #profile,
+.patient-dashboard #appointments,
+.patient-dashboard #queue-status {
+    width: 100%;
+    min-height: 140px;
+}
+
+/* Dashboard account actions */
+
+.patient-dashboard section[aria-label="Account actions"] {
+    width: 100%;
 }
 
 
@@ -618,15 +558,11 @@ body:has(#register-form) {
         var(--background);
 }
 
-/* Auth header */
-
 body:has(#login-form) header,
 body:has(#register-form) header {
     justify-content: flex-start;
     padding-left: 7%;
 }
-
-/* Auth main layout */
 
 body:has(#login-form) main.container,
 body:has(#register-form) main.container {
@@ -640,8 +576,6 @@ body:has(#register-form) main.container {
     padding: 35px 20px;
     margin: 0 auto;
 }
-
-/* Auth card */
 
 body:has(#login-form) section,
 body:has(#register-form) section {
@@ -658,8 +592,6 @@ body:has(#register-form) section {
     box-shadow: var(--shadow-lg);
 }
 
-/* Auth headings */
-
 #login-heading,
 #register-heading {
     text-align: center;
@@ -673,8 +605,6 @@ body:has(#register-form) section > p:first-of-type {
     margin-bottom: 28px;
 }
 
-/* Auth form */
-
 #login-form,
 #register-form {
     width: 100%;
@@ -682,8 +612,8 @@ body:has(#register-form) section > p:first-of-type {
     margin-top: 25px;
 }
 
-#login-form > div,
-#register-form > div {
+#login-form > .mb-3,
+#register-form > .mb-3 {
     margin-bottom: 18px;
 }
 
@@ -696,11 +626,15 @@ body:has(#register-form) section > p:first-of-type {
 
 
 /* =========================================================
-   12. FORMS AND INPUT FIELDS
+   12. COMMON FORMS AND INPUT FIELDS
    ========================================================= */
 
 form {
     width: 100%;
+}
+
+.mb-3 {
+    margin-bottom: 18px;
 }
 
 form label {
@@ -756,6 +690,12 @@ form textarea:disabled {
     cursor: not-allowed;
 }
 
+form input[readonly] {
+    background-color: var(--surface-soft);
+    color: var(--muted);
+    cursor: default;
+}
+
 form input[type="checkbox"],
 form input[type="radio"] {
     display: inline-block;
@@ -764,9 +704,126 @@ form input[type="radio"] {
     margin-right: 7px;
 }
 
+form small {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
 
 /* =========================================================
-   13. BUTTONS
+   13. PASSWORD SHOW/HIDE CONTROLS - WEEK 2
+   ========================================================= */
+
+.password-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.password-input-wrapper input {
+    width: 100%;
+    padding-right: 75px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    min-height: 32px;
+    padding: 5px 9px;
+
+    color: var(--secondary-dark);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+
+    font-size: 0.83rem;
+    font-weight: 650;
+}
+
+.password-toggle:hover {
+    color: var(--primary);
+    background-color: var(--secondary-light);
+}
+
+
+/* =========================================================
+   14. PATIENT PROFILE PAGE - WEEK 2
+   ========================================================= */
+
+/* Profile page main content */
+
+body:has(#profile-form) main.container {
+    max-width: 850px;
+}
+
+/* Profile page heading */
+
+body:has(#profile-form) main.container > section:first-child {
+    background: linear-gradient(
+        115deg,
+        var(--primary-dark),
+        #285b78
+    );
+
+    border: none;
+    box-shadow: var(--shadow-md);
+}
+
+body:has(#profile-form) main.container > section:first-child h1 {
+    color: var(--white);
+}
+
+body:has(#profile-form) main.container > section:first-child p {
+    color: rgba(255, 255, 255, 0.86);
+    margin-bottom: 0;
+}
+
+/* Profile information sections */
+
+body:has(#profile-form) main.container > section {
+    width: 100%;
+}
+
+/* Profile form */
+
+#profile-form {
+    margin-top: 22px;
+}
+
+#profile-form .mb-3 {
+    margin-bottom: 20px;
+}
+
+/* Profile form actions */
+
+.profile-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+#update-profile-button {
+    min-width: 150px;
+}
+
+/* Account information section */
+
+body:has(#profile-form) #created-at,
+body:has(#profile-form) #updated-at {
+    background-color: var(--surface-soft);
+}
+
+
+/* =========================================================
+   15. BUTTONS
    ========================================================= */
 
 button,
@@ -789,7 +846,8 @@ button,
 
     text-decoration: none;
     transition: background-color var(--transition),
-                border-color var(--transition);
+                border-color var(--transition),
+                color var(--transition);
 }
 
 button:hover,
@@ -799,7 +857,13 @@ button:hover,
     text-decoration: none;
 }
 
-/* Primary action buttons */
+button:disabled,
+.btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Primary button */
 
 .btn-primary {
     background-color: var(--primary);
@@ -842,7 +906,6 @@ button:hover,
 #register-submit {
     width: 100%;
     min-height: 47px;
-
     margin-top: 5px;
 
     color: var(--white);
@@ -871,11 +934,12 @@ button:hover,
 
 
 /* =========================================================
-   14. STATUS AND MESSAGE AREAS
+   16. STATUS AND MESSAGE AREAS
    ========================================================= */
 
 #login-message,
-#register-message {
+#register-message,
+#profile-message {
     padding: 0;
     margin: 10px 0;
 
@@ -885,11 +949,14 @@ button:hover,
 }
 
 #login-message:empty,
-#register-message:empty {
+#register-message:empty,
+#profile-message:empty {
     display: none;
 }
 
-[role="status"]:not(:empty) {
+#login-message:not(:empty),
+#register-message:not(:empty),
+#profile-message:not(:empty) {
     padding: 10px 13px;
     border-radius: var(--radius-sm);
     background-color: var(--danger-light);
@@ -897,7 +964,7 @@ button:hover,
 
 
 /* =========================================================
-   15. TABLE STYLES FOR FUTURE DASHBOARD CONTENT
+   17. TABLE STYLES FOR FUTURE DASHBOARD CONTENT
    ========================================================= */
 
 table {
@@ -931,7 +998,7 @@ tbody tr:hover {
 
 
 /* =========================================================
-   16. ERROR PAGES - 403 AND 404
+   18. ERROR PAGES - 403 AND 404
    ========================================================= */
 
 body:has(#error-heading) main.container {
@@ -983,7 +1050,7 @@ body:has(#error-heading) section a:hover {
 
 
 /* =========================================================
-   17. FOOTER
+   19. FOOTER
    ========================================================= */
 
 footer {
@@ -1015,7 +1082,7 @@ footer a:hover {
 
 
 /* =========================================================
-   18. TABLET RESPONSIVENESS
+   20. TABLET RESPONSIVENESS
    ========================================================= */
 
 @media (max-width: 992px) {
@@ -1047,11 +1114,15 @@ footer a:hover {
     section {
         padding: 22px;
     }
+
+    body:has(#profile-form) main.container {
+        max-width: 92%;
+    }
 }
 
 
 /* =========================================================
-   19. MOBILE RESPONSIVENESS
+   21. MOBILE RESPONSIVENESS
    ========================================================= */
 
 @media (max-width: 768px) {
@@ -1108,9 +1179,8 @@ footer a:hover {
         padding: 30px 25px;
     }
 
-    /* Dashboards */
+    /* Other dashboards */
 
-    body:has(#queue-status) main.container,
     body:has(#availability) main.container,
     body:has(#walk-in) main.container,
     body:has(#users) main.container {
@@ -1118,8 +1188,6 @@ footer a:hover {
         gap: 18px;
     }
 
-    body:has(#queue-status) #welcome,
-    body:has(#queue-status) section[aria-label="Account actions"],
     body:has(#availability) #welcome,
     body:has(#availability) section[aria-label="Account actions"],
     body:has(#walk-in) #welcome,
@@ -1127,6 +1195,17 @@ footer a:hover {
     body:has(#users) #welcome,
     body:has(#users) section[aria-label="Account actions"] {
         grid-column: auto;
+    }
+
+    /* Patient dashboard remains vertically stacked */
+
+    .patient-dashboard {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .patient-dashboard > section {
+        width: 100%;
     }
 
     /* Welcome banner */
@@ -1147,6 +1226,22 @@ footer a:hover {
         padding: 28px 23px;
     }
 
+    /* Patient profile */
+
+    body:has(#profile-form) main.container {
+        width: 92%;
+        max-width: 850px;
+    }
+
+    .profile-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #update-profile-button {
+        width: 100%;
+    }
+
     /* Error pages */
 
     body:has(#error-heading) section {
@@ -1164,7 +1259,7 @@ footer a:hover {
 
 
 /* =========================================================
-   20. SMALL MOBILE DEVICES
+   22. SMALL MOBILE DEVICES
    ========================================================= */
 
 @media (max-width: 480px) {
@@ -1250,6 +1345,23 @@ footer a:hover {
         width: 100%;
     }
 
+    /* Keep password toggle inside the input */
+
+    .password-input-wrapper input {
+        padding-right: 70px;
+    }
+
+    .password-toggle {
+        right: 5px;
+        font-size: 0.8rem;
+    }
+
+    /* Profile page */
+
+    body:has(#profile-form) main.container {
+        width: 94%;
+    }
+
     footer {
         padding: 16px 12px;
     }
@@ -1257,7 +1369,7 @@ footer a:hover {
 
 
 /* =========================================================
-   21. ACCESSIBILITY AND REDUCED MOTION
+   23. ACCESSIBILITY AND REDUCED MOTION
    ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1269,4 +1381,4 @@ footer a:hover {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
     }
-}
+}+
