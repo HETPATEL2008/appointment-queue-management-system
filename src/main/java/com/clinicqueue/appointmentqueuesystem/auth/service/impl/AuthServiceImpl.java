@@ -44,8 +44,19 @@ public class AuthServiceImpl implements AuthService {
             throw new ConflictException("An account with this email already exists.");
         }
 
+        if (userRepository.existsByPhoneNumber(request.getPhoneNumber())) {
+            log.warn("An account with phone number {} already exists.",
+                    request.getPhoneNumber());
+
+            throw new ConflictException(
+                    "An account with this phone number already exists."
+            );
+        }
+
         User user = new User();
+        user.setFullName(request.getFullName());
         user.setEmail(email);
+        user.setPhoneNumber(request.getPhoneNumber());
         user.setPasswordHash(passwordEncoder.encode(request.getPassword()));
         user.setRole(Role.PATIENT);
         user.setActive(true);

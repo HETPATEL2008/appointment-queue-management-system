@@ -1,5 +1,6 @@
 package com.clinicqueue.appointmentqueuesystem.auth.service;
 
+import com.clinicqueue.appointmentqueuesystem.auth.dto.AuthResult;
 import com.clinicqueue.appointmentqueuesystem.auth.dto.request.LoginRequest;
 import com.clinicqueue.appointmentqueuesystem.auth.dto.request.RegisterRequest;
 import com.clinicqueue.appointmentqueuesystem.auth.dto.response.AuthResponse;
@@ -10,6 +11,7 @@ import com.clinicqueue.appointmentqueuesystem.auth.service.impl.AuthServiceImpl;
 import com.clinicqueue.appointmentqueuesystem.common.exception.ConflictException;
 import com.clinicqueue.appointmentqueuesystem.security.jwt.JwtService;
 
+import com.clinicqueue.appointmentqueuesystem.security.userdetails.CustomUserDetails;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -26,6 +28,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import static org.mockito.ArgumentMatchers.any;
@@ -135,6 +138,66 @@ class AuthServiceImplTest {
 
         verify(userRepository, never()).save(any(User.class));
         verify(passwordEncoder, never()).encode(anyString());
+    }
+
+    @Test
+    void register_shouldRegisterSuccessfullyWithUniquePhoneNumber() {
+
+        RegisterRequest request = new RegisterRequest();
+        request.setFullName("Het Patel");
+        request.setEmail("het@example.com");
+        request.setPhoneNumber("9876543210");
+        request.setPassword("Test@12345");
+
+        when(userRepository.existsByEmail("het@example.com"))
+                .thenReturn(false);
+
+        when(userRepository.existsByPhoneNumber("9876543210"))
+                .thenReturn(false);
+
+        when(passwordEncoder.encode("Test@12345"))
+                .thenReturn("encodedPassword");
+
+        when(userRepository.save(any(User.class)))
+                .thenAnswer(invocation -> {
+                    User savedUser = invocation.getArgument(0);
+                    savedUser.setId(1L);
+                    return savedUser;
+                });
+
+        when(jwtService.generateToken(any(CustomUserDetails.class)))
+                .thenReturn("mock-jwt-token");
+
+        AuthResult result = authService.register(request);
+
+        assertNotNull(result);
+
+        verify(userRepository).existsByPhoneNumber("9876543210");
+        verify(userRepository).save(any(User.class));
+    }
+
+    @Test
+    void register_shouldThrowConflictExceptionWhenPhoneNumberAlreadyExists() {
+
+        RegisterRequest request = new RegisterRequest();
+        request.setFullName("Het Patel");
+        request.setEmail("het2@example.com");
+        request.setPhoneNumber("9876543210");
+        request.setPassword("Test@12345");
+
+        when(userRepository.existsByEmail("het2@example.com"))
+                .thenReturn(false);
+
+        when(userRepository.existsByPhoneNumber("9876543210"))
+                .thenReturn(true);
+
+        assertThrows(
+                ConflictException.class,
+                () -> authService.register(request)
+        );
+
+        verify(userRepository).existsByPhoneNumber("9876543210");
+        verify(userRepository, never()).save(any(User.class));
     }
 
     @Test
