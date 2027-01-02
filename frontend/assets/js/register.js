@@ -1,4 +1,3 @@
-
 /*
  * register.js
  *
@@ -25,9 +24,63 @@ const registerButton =
     document.getElementById("register-submit");
 
 
+// Set up the Show/Hide Password buttons used on this page.
+function setupPasswordToggles() {
+
+    const toggleButtons =
+        document.querySelectorAll("[data-password-toggle]");
+
+    toggleButtons.forEach(function(button) {
+
+        const targetId = button.dataset.target;
+
+        const targetInput = document.getElementById(targetId);
+
+        // Skip the toggle if its target input does not exist.
+        if (!targetInput) {
+            return;
+        }
+
+        button.addEventListener("click", function() {
+
+            const isPasswordVisible =
+                targetInput.type === "text";
+
+            // Switch between hidden and visible password.
+            targetInput.type = isPasswordVisible ? "password" : "text";
+
+            // Update the button's visible text and accessibility state.
+            button.textContent = isPasswordVisible ? "Show" : "Hide";
+
+            button.setAttribute(
+                "aria-label",
+                isPasswordVisible ? "Show password" : "Hide password"
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(!isPasswordVisible)
+            );
+
+        });
+
+    });
+
+}
+
+
+// Initialize password visibility controls.
+setupPasswordToggles();
+
+
 // Disable automatic browser validation.
 // We will perform validation ourselves using JavaScript.
 registerForm.noValidate = true;
+
+
+// Match the backend password limit (8 to 72 characters).
+passwordInput.maxLength = 72;
+confirmPasswordInput.maxLength = 72;
 
 
 // Prevent multiple submissions at the same time.
@@ -118,9 +171,9 @@ function validateRegistration(email, password, confirmPassword) {
 
 
     // Check maximum password length.
-    if (password.length > 15) {
+    if (password.length > 72) {
 
-        showMessage("Password must not exceed 15 characters.");
+        showMessage("Password must not exceed 72 characters.");
 
         markInvalid(passwordInput);
 
@@ -226,11 +279,11 @@ registerForm.addEventListener("submit", async function(event) {
 
     } catch (error) {
 
-        // Handle duplicate email.
+        // Handle duplicate email or phone number.
         if (error.status === 409) {
 
             showMessage(
-                "An account with this email already exists."
+                "An account with this email or phone number already exists."
             );
 
         }
