@@ -3,9 +3,9 @@
  * dashboard.js
  *
  * Initializes shared dashboard behaviour:
- * 1. Existing role-specific navigation.
- * 2. A clear indication that authentication cannot yet be verified.
- * 3. Logout using the existing auth.js function.
+ * 1. Verifies authentication with the backend.
+ * 2. Initializes role-specific navigation.
+ * 3. Handles logout.
  */
 
 import { logout } from "./auth.js";
@@ -13,45 +13,86 @@ import { initializeNavigation } from "./navigation.js";
 import { checkAuthentication } from "./auth-guard.js";
 
 
-// Initialize the navigation already present in this dashboard.
-initializeNavigation();
+// Get the dashboard content.
+const dashboardMain = document.querySelector("main");
 
 
-// Ask auth-guard.js what the frontend can verify.
-const authenticationState = checkAuthentication();
+// Keep the dashboard hidden until authentication is verified.
+dashboardMain.hidden = true;
 
 
-// This message is for developers in the browser console.
-// It does not claim that the user is logged out.
-if (!authenticationState.verified) {
-    console.info(authenticationState.message);
+// Verify authentication before displaying the dashboard.
+async function initializeDashboard() {
+
+    const authenticationState = await checkAuthentication();
+
+
+    // Redirect unauthenticated users to login.
+    if (
+        authenticationState.verified &&
+        !authenticationState.authenticated
+    ) {
+
+        window.location.replace("../auth/login.html");
+
+        return;
+    }
+
+
+    // Do not display protected content if authentication
+    // could not be verified because of a network/server error.
+    if (!authenticationState.verified) {
+
+        document.body.innerHTML = `
+            <main class="container">
+                <h1>Unable to verify your session</h1>
+                <p>
+                    ${authenticationState.message ||
+                    "Please check your backend connection and try again."}
+                </p>
+                <a href="../auth/login.html">Go to Login</a>
+            </main>
+        `;
+
+        return;
+    }
+
+
+    // Authentication successful.
+    dashboardMain.hidden = false;
+
+
+    // Initialize the existing navigation.
+    initializeNavigation();
+
+
+    // Initialize logout functionality.
+    initializeLogout();
 }
 
 
-// Find the existing logout button used by all four dashboards.
-const logoutButton = document.getElementById("logout-button");
+// Handle logout.
+function initializeLogout() {
+
+    const logoutButton =
+        document.getElementById("logout-button");
 
 
-// Handle pages where a logout button is not present.
-if (logoutButton) {
+    if (!logoutButton) {
+        return;
+    }
 
-    // Prevent two logout requests from running at the same time.
+
     let isLoggingOut = false;
 
-    // Remember the original button text.
     const originalButtonText =
         logoutButton.textContent.trim() || "Logout";
 
-    // This message element is created only if logout fails.
     let logoutMessage = null;
 
 
-    /*
-     * Displays a useful logout error.
-     */
     function showLogoutError(message) {
 
-        // Create the message paragraph the first time it is needed.
         if (!logoutMessage) {
 
             logoutMessage = document.createElement("p");
@@ -60,36 +101,29 @@ if (logoutButton) {
 
             logoutMessage.setAttribute("aria-live", "assertive");
 
-            // Place it immediately after the existing button.
             logoutButton.insertAdjacentElement(
                 "afterend",
                 logoutMessage
             );
         }
 
-        // Display text safely.
         logoutMessage.textContent = message;
     }
 
 
-    /*
-     * Send the logout request when the user clicks the button.
-     */
     logoutButton.addEventListener("click", async function() {
 
-        // Ignore another click while logout is running.
         if (isLoggingOut) {
             return;
         }
 
         isLoggingOut = true;
 
-        // Show the loading state.
         logoutButton.disabled = true;
 
         logoutButton.textContent = "Logging out...";
 
-        // Clear any previous error.
+
         if (logoutMessage) {
             logoutMessage.textContent = "";
         }
@@ -97,17 +131,13 @@ if (logoutButton) {
 
         try {
 
-            // Reuse the existing logout function from auth.js.
             await logout();
 
-            // Spring Boot clears the HttpOnly cookie.
-            // JavaScript does not delete the cookie itself.
-            window.location.href = "../auth/login.html";
+            window.location.replace("../auth/login.html");
 
 
         } catch (error) {
 
-            // Keep the user on the dashboard if logout fails.
             showLogoutError(
                 error.message ||
                 "Logout failed. Please check your connection and try again."
@@ -115,7 +145,6 @@ if (logoutButton) {
 
         } finally {
 
-            // Restore the button after a failed request.
             if (logoutMessage && logoutMessage.textContent) {
 
                 isLoggingOut = false;
@@ -129,3 +158,7 @@ if (logoutButton) {
     });
 
 }
+
+
+// Start dashboard initialization.
+initializeDashboard();

@@ -1,3 +1,4 @@
+
 /*
  * profile.js
  *
@@ -170,7 +171,14 @@ function formatDateTime(dateTime) {
         return "Not available";
     }
 
-    return date.toLocaleString();
+    return date.toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+    });
 }
 
 
@@ -196,10 +204,10 @@ function populateProfile(profile) {
     // Read-only account information.
     roleInput.value = profile.role || "";
 
-    createdAtInput.value =
+    createdAtInput.textContent =
         formatDateTime(profile.createdAt);
 
-    updatedAtInput.value =
+    updatedAtInput.textContent =
         formatDateTime(profile.updatedAt);
 }
 

@@ -1,3 +1,4 @@
+
 /*
  * register.js
  *
@@ -10,7 +11,11 @@ import { register } from "./auth.js";
 // Get the existing HTML elements.
 const registerForm = document.getElementById("register-form");
 
+const fullNameInput = document.getElementById("full-name");
+
 const emailInput = document.getElementById("email");
+
+const phoneNumberInput = document.getElementById("phone-number");
 
 const passwordInput = document.getElementById("password");
 
@@ -36,7 +41,6 @@ function setupPasswordToggles() {
 
         const targetInput = document.getElementById(targetId);
 
-        // Skip the toggle if its target input does not exist.
         if (!targetInput) {
             return;
         }
@@ -46,11 +50,11 @@ function setupPasswordToggles() {
             const isPasswordVisible =
                 targetInput.type === "text";
 
-            // Switch between hidden and visible password.
-            targetInput.type = isPasswordVisible ? "password" : "text";
+            targetInput.type =
+                isPasswordVisible ? "password" : "text";
 
-            // Update the button's visible text and accessibility state.
-            button.textContent = isPasswordVisible ? "Show" : "Hide";
+            button.textContent =
+                isPasswordVisible ? "Show" : "Hide";
 
             button.setAttribute(
                 "aria-label",
@@ -94,154 +98,220 @@ function showMessage(message) {
 }
 
 
-// Mark a field as invalid.
-function markInvalid(input) {
+// Display an error below the relevant input.
+function showFieldError(input, message) {
+
+    const errorElement =
+        document.getElementById(input.id + "-error");
+
+    errorElement.textContent = message;
 
     input.setAttribute("aria-invalid", "true");
-
-    input.focus();
 }
 
 
-// Clear the invalid state of a field.
+// Clear the field-specific error.
 function clearInvalid(input) {
+
+    const errorElement =
+        document.getElementById(input.id + "-error");
+
+    errorElement.textContent = "";
 
     input.removeAttribute("aria-invalid");
 }
 
 
+// Clear all field errors.
+function clearAllFieldErrors() {
+
+    clearInvalid(fullNameInput);
+    clearInvalid(emailInput);
+    clearInvalid(phoneNumberInput);
+    clearInvalid(passwordInput);
+    clearInvalid(confirmPasswordInput);
+}
+
+
 // Validate the registration form.
-function validateRegistration(email, password, confirmPassword) {
+function validateRegistration(
+    fullName,
+    email,
+    phoneNumber,
+    password,
+    confirmPassword
+) {
+
+    let isValid = true;
+
+
+    // Check whether full name is empty.
+    if (fullName.length === 0) {
+
+        showFieldError(
+            fullNameInput,
+            "Please enter your full name."
+        );
+
+        isValid = false;
+
+    } else if (fullName.length > 150) {
+
+        showFieldError(
+            fullNameInput,
+            "Full name must not exceed 150 characters."
+        );
+
+        isValid = false;
+    }
+
 
     // Check whether email is empty.
     if (email.length === 0) {
 
-        showMessage("Please enter your email address.");
+        showFieldError(
+            emailInput,
+            "Please enter your email address."
+        );
 
-        markInvalid(emailInput);
+        isValid = false;
 
-        return false;
+    } else {
+
+        // Check email format.
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email)) {
+
+            showFieldError(
+                emailInput,
+                "Please enter a valid email address."
+            );
+
+            isValid = false;
+
+        } else if (email.length > 150) {
+
+            showFieldError(
+                emailInput,
+                "Email must not exceed 150 characters."
+            );
+
+            isValid = false;
+        }
     }
 
 
-    // Check email format.
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    // Check phone number format.
+    if (!/^[0-9]{10}$/.test(phoneNumber)) {
 
-    if (!emailPattern.test(email)) {
+        showFieldError(
+            phoneNumberInput,
+            "Phone number must contain exactly 10 digits."
+        );
 
-        showMessage("Please enter a valid email address.");
-
-        markInvalid(emailInput);
-
-        return false;
-    }
-
-
-    // Check maximum email length.
-    if (email.length > 150) {
-
-        showMessage("Email must not exceed 150 characters.");
-
-        markInvalid(emailInput);
-
-        return false;
+        isValid = false;
     }
 
 
     // Check whether password is empty or only whitespace.
     if (password.trim().length === 0) {
 
-        showMessage("Please enter your password.");
+        showFieldError(
+            passwordInput,
+            "Please enter your password."
+        );
 
-        markInvalid(passwordInput);
+        isValid = false;
 
-        return false;
-    }
+    } else if (password.length < 8) {
 
+        showFieldError(
+            passwordInput,
+            "Password must contain at least 8 characters."
+        );
 
-    // Check minimum password length.
-    if (password.length < 8) {
+        isValid = false;
 
-        showMessage("Password must contain at least 8 characters.");
+    } else if (password.length > 72) {
 
-        markInvalid(passwordInput);
+        showFieldError(
+            passwordInput,
+            "Password must not exceed 72 characters."
+        );
 
-        return false;
-    }
-
-
-    // Check maximum password length.
-    if (password.length > 72) {
-
-        showMessage("Password must not exceed 72 characters.");
-
-        markInvalid(passwordInput);
-
-        return false;
+        isValid = false;
     }
 
 
     // Check whether confirmation is empty.
     if (confirmPassword.length === 0) {
 
-        showMessage("Please confirm your password.");
+        showFieldError(
+            confirmPasswordInput,
+            "Please confirm your password."
+        );
 
-        markInvalid(confirmPasswordInput);
+        isValid = false;
 
-        return false;
+    } else if (password !== confirmPassword) {
+
+        // Check whether both passwords match exactly.
+        showFieldError(
+            confirmPasswordInput,
+            "Passwords do not match."
+        );
+
+        isValid = false;
     }
 
 
-    // Check whether both passwords match exactly.
-    if (password !== confirmPassword) {
-
-        showMessage("Passwords do not match.");
-
-        markInvalid(confirmPasswordInput);
-
-        return false;
-    }
-
-
-    // All validations passed.
-    return true;
+    return isValid;
 }
 
 
 // Listen for form submission.
 registerForm.addEventListener("submit", async function(event) {
 
-    // Prevent the browser from submitting the form normally.
     event.preventDefault();
 
-    // Stop another submission if one is already running.
     if (isSubmitting) {
         return;
     }
 
 
     // Read the form values.
+    const fullName = fullNameInput.value.trim();
+
     const email = emailInput.value.trim();
+
+    const phoneNumber = phoneNumberInput.value.trim();
 
     const password = passwordInput.value;
 
     const confirmPassword = confirmPasswordInput.value;
 
 
-    // Update the email field with its trimmed value.
+    // Update trimmed values.
+    fullNameInput.value = fullName;
     emailInput.value = email;
+    phoneNumberInput.value = phoneNumber;
 
 
-    // Clear previous invalid field indicators.
-    clearInvalid(emailInput);
+    // Clear previous errors.
+    clearAllFieldErrors();
 
-    clearInvalid(passwordInput);
-
-    clearInvalid(confirmPasswordInput);
+    showMessage("");
 
 
     // Validate before contacting the backend.
-    if (!validateRegistration(email, password, confirmPassword)) {
+    if (!validateRegistration(
+        fullName,
+        email,
+        phoneNumber,
+        password,
+        confirmPassword
+    )) {
         return;
     }
 
@@ -258,8 +328,13 @@ registerForm.addEventListener("submit", async function(event) {
 
     try {
 
-        // Call the reusable registration function from auth.js.
-        const result = await register(email, password);
+        // Send the complete registration information.
+        const result = await register({
+            fullName: fullName,
+            email: email,
+            phoneNumber: phoneNumber,
+            password: password
+        });
 
 
         // Display the backend success message.
@@ -293,10 +368,41 @@ registerForm.addEventListener("submit", async function(event) {
 
             if (error.validationErrors) {
 
-                const validationMessages =
-                    Object.values(error.validationErrors);
+                const validationErrors = error.validationErrors;
 
-                showMessage(validationMessages.join(". "));
+                if (validationErrors.fullName) {
+                    showFieldError(
+                        fullNameInput,
+                        validationErrors.fullName
+                    );
+                }
+
+                if (validationErrors.email) {
+                    showFieldError(
+                        emailInput,
+                        validationErrors.email
+                    );
+                }
+
+                if (validationErrors.phoneNumber) {
+                    showFieldError(
+                        phoneNumberInput,
+                        validationErrors.phoneNumber
+                    );
+                }
+
+                if (validationErrors.password) {
+                    showFieldError(
+                        passwordInput,
+                        validationErrors.password
+                    );
+                }
+
+                if (Object.keys(validationErrors).length === 0) {
+                    showMessage(
+                        "Please check your registration information."
+                    );
+                }
 
             } else {
 
@@ -338,14 +444,18 @@ registerForm.addEventListener("submit", async function(event) {
 });
 
 
-// Clear previous messages when the user edits the form.
+// Clear previous field errors when the user edits the form.
 registerForm.addEventListener("input", function(event) {
 
     const input = event.target;
 
-    if (input === emailInput ||
+    if (
+        input === fullNameInput ||
+        input === emailInput ||
+        input === phoneNumberInput ||
         input === passwordInput ||
-        input === confirmPasswordInput) {
+        input === confirmPasswordInput
+    ) {
 
         clearInvalid(input);
 

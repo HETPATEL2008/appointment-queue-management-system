@@ -13,18 +13,20 @@ import { apiRequest } from "./api.js";
 /*
  * REGISTER
  *
- * Accepts an email and password.
+ * Accepts the complete registration information.
  * Sends a registration request to Spring Boot.
  */
-export async function register(email, password) {
+export async function register(registrationData) {
 
     return await apiRequest("/auth/register", {
 
         method: "POST",
 
         body: {
-            email: email,
-            password: password
+            fullName: registrationData.fullName,
+            email: registrationData.email,
+            phoneNumber: registrationData.phoneNumber,
+            password: registrationData.password
         }
 
     });

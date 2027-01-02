@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,6 +26,22 @@
             <div id="register-message" role="status" aria-live="polite"></div>
 
             <form id="register-form" action="#" method="post">
+
+                <div class="mb-3">
+                    <label for="full-name">Full Name</label>
+                    <input
+                        type="text"
+                        id="full-name"
+                        name="fullName"
+                        maxlength="150"
+                        autocomplete="name"
+                        placeholder="Enter your full name"
+                        aria-describedby="full-name-error"
+                        required
+                    >
+                    <small id="full-name-error" class="field-error"></small>
+                </div>
+
                 <div class="mb-3">
                     <label for="email">Email address</label>
                     <input
@@ -33,8 +50,29 @@
                         name="email"
                         maxlength="150"
                         autocomplete="email"
+                        placeholder="Enter your email address"
+                        aria-describedby="email-error"
                         required
                     >
+                    <small id="email-error" class="field-error"></small>
+                </div>
+
+                <div class="mb-3">
+                    <label for="phone-number">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="phone-number"
+                        name="phoneNumber"
+                        inputmode="numeric"
+                        pattern="[0-9]{10}"
+                        minlength="10"
+                        maxlength="10"
+                        autocomplete="tel"
+                        placeholder="Enter 10-digit phone number"
+                        aria-describedby="phone-number-error"
+                        required
+                    >
+                    <small id="phone-number-error" class="field-error"></small>
                 </div>
 
                 <div class="mb-3">
@@ -46,8 +84,10 @@
                             id="password"
                             name="password"
                             minlength="8"
-                            maxlength="15"
+                            maxlength="72"
                             autocomplete="new-password"
+                            placeholder="Enter your password"
+                            aria-describedby="password-error"
                             required
                         >
 
@@ -63,6 +103,7 @@
                             Show
                         </button>
                     </div>
+                    <small id="password-error" class="field-error"></small>
                 </div>
 
                 <div class="mb-3">
@@ -74,8 +115,10 @@
                             id="confirm-password"
                             name="confirmPassword"
                             minlength="8"
-                            maxlength="15"
+                            maxlength="72"
                             autocomplete="new-password"
+                            placeholder="Re-enter your password"
+                            aria-describedby="confirm-password-error"
                             required
                         >
 
@@ -91,6 +134,7 @@
                             Show
                         </button>
                     </div>
+                    <small id="confirm-password-error" class="field-error"></small>
                 </div>
 
                 <button
@@ -112,10 +156,7 @@
     <footer>
         <a href="../../index.html">Back to homepage</a>
     </footer>
-<<<<<<< HEAD
 
-=======
->>>>>>> 74b6c4fa4d25ae169f5e63a122a42e1d81896504
     <script type="module" src="../../assets/js/register.js"></script>
 </body>
 </html>

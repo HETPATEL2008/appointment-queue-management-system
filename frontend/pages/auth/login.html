@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,6 +23,7 @@
             <div id="login-message" role="status" aria-live="polite"></div>
 
             <form id="login-form" action="#" method="post">
+
                 <div class="mb-3">
                     <label for="email">Email address</label>
                     <input
@@ -30,8 +32,11 @@
                         name="email"
                         maxlength="150"
                         autocomplete="username"
+                        placeholder="Enter your email address"
+                        aria-describedby="email-error"
                         required
                     >
+                    <small id="email-error" class="field-error"></small>
                 </div>
 
                 <div class="mb-3">
@@ -42,9 +47,10 @@
                             type="password"
                             id="password"
                             name="password"
-                            minlength="8"
-                            maxlength="15"
+                            maxlength="72"
                             autocomplete="current-password"
+                            placeholder="Enter your password"
+                            aria-describedby="password-error"
                             required
                         >
 
@@ -60,6 +66,7 @@
                             Show
                         </button>
                     </div>
+                    <small id="password-error" class="field-error"></small>
                 </div>
 
                 <button

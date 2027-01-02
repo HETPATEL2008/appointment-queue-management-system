@@ -1381,4 +1381,87 @@ footer a:hover {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
     }
-}+
+
+
+    /* Individual field validation messages */
+
+    .field-error {
+        display: block;
+        color: var(--danger);
+        font-size: 0.85rem;
+        font-weight: 500;
+        margin-top: 5px;
+        min-height: 0;
+    }
+
+    .field-error:empty {
+        display: none;
+    }
+
+    input[aria-invalid="true"] {
+        border-color: var(--danger);
+    }
+
+
+/* Account information - read-only timestamps */
+
+    
+/* Account Information - Read-only timestamp fields */
+
+    body:has(#profile-form) #created-at,
+    body:has(#profile-form) #updated-at {
+        display: block;
+        width: 100%;
+        max-width: 380px;
+        min-height: 46px;
+        box-sizing: border-box;
+
+        padding: 11px 14px;
+
+        background-color: #f5f8fb;
+        color: #526477;
+
+        border: 1px solid #dce5ec;
+        border-radius: 8px;
+
+        font-family: inherit;
+        font-size: 0.95rem;
+        font-weight: 500;
+
+        outline: none;
+        box-shadow: none;
+        cursor: default;
+    }
+
+
+/* Account Information */
+
+    .account-information {
+        margin-top: 30px;
+    }
+
+    .account-information h2 {
+        margin-bottom: 22px;
+    }
+
+    .account-info-item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 20px;
+    }
+
+    .account-info-label {
+        color: #526477;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .account-info-value {
+        margin: 0;
+        color: #243b53;
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 1.5;
+    }
+}
