@@ -1,4 +1,3 @@
-
 /*
  * login.js
  *
@@ -20,6 +19,55 @@ const loginMessage =
 
 const loginButton =
     document.getElementById("login-submit");
+
+
+// Set up the Show/Hide Password buttons used on this page.
+function setupPasswordToggles() {
+
+    const toggleButtons =
+        document.querySelectorAll("[data-password-toggle]");
+
+    toggleButtons.forEach(function(button) {
+
+        const targetId = button.dataset.target;
+
+        const targetInput = document.getElementById(targetId);
+
+        // Skip the toggle if its target input does not exist.
+        if (!targetInput) {
+            return;
+        }
+
+        button.addEventListener("click", function() {
+
+            const isPasswordVisible =
+                targetInput.type === "text";
+
+            // Switch between hidden and visible password.
+            targetInput.type = isPasswordVisible ? "password" : "text";
+
+            // Update the button's visible text and accessibility state.
+            button.textContent = isPasswordVisible ? "Show" : "Hide";
+
+            button.setAttribute(
+                "aria-label",
+                isPasswordVisible ? "Show password" : "Hide password"
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(!isPasswordVisible)
+            );
+
+        });
+
+    });
+
+}
+
+
+// Initialize password visibility controls.
+setupPasswordToggles();
 
 
 // The backend accepts login passwords up to 72 characters.
