@@ -1,0 +1,2 @@
+ALTER TABLE users
+    MODIFY COLUMN blood_group VARCHAR(20) NULL;

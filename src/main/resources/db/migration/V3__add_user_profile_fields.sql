@@ -1,0 +1,7 @@
+ALTER TABLE users
+    ADD COLUMN full_name VARCHAR(150) NOT NULL,
+    ADD COLUMN phone_number VARCHAR(15) NOT NULL ,
+    ADD COLUMN date_of_birth DATE NULL,
+    ADD COLUMN gender VARCHAR(20) NULL,
+    ADD COLUMN blood_group VARCHAR(5) NULL,
+    ADD COLUMN address VARCHAR(255) NULL;
