@@ -22,6 +22,54 @@ const loginButton =
     document.getElementById("login-submit");
 
 
+// Set up the Show/Hide Password buttons used on this page.
+function setupPasswordToggles() {
+
+    const toggleButtons =
+        document.querySelectorAll("[data-password-toggle]");
+
+    toggleButtons.forEach(function(button) {
+
+        const targetId = button.dataset.target;
+
+        const targetInput = document.getElementById(targetId);
+
+        if (!targetInput) {
+            return;
+        }
+
+        button.addEventListener("click", function() {
+
+            const isPasswordVisible =
+                targetInput.type === "text";
+
+            targetInput.type =
+                isPasswordVisible ? "password" : "text";
+
+            button.textContent =
+                isPasswordVisible ? "Show" : "Hide";
+
+            button.setAttribute(
+                "aria-label",
+                isPasswordVisible ? "Show password" : "Hide password"
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(!isPasswordVisible)
+            );
+
+        });
+
+    });
+
+}
+
+
+// Initialize password visibility controls.
+setupPasswordToggles();
+
+
 // The backend accepts login passwords up to 72 characters.
 // Remove the old HTML minimum of 8 and maximum of 15.
 passwordInput.removeAttribute("minlength");
@@ -44,17 +92,25 @@ function showMessage(message) {
 }
 
 
-// Mark an input as invalid.
-function markInvalid(input) {
+// Display an error below the relevant input.
+function showFieldError(input, message) {
+
+    const errorElement =
+        document.getElementById(input.id + "-error");
+
+    errorElement.textContent = message;
 
     input.setAttribute("aria-invalid", "true");
-
-    input.focus();
 }
 
 
 // Clear the invalid state.
 function clearInvalid(input) {
+
+    const errorElement =
+        document.getElementById(input.id + "-error");
+
+    errorElement.textContent = "";
 
     input.removeAttribute("aria-invalid");
 }
@@ -63,65 +119,67 @@ function clearInvalid(input) {
 // Validate login information.
 function validateLogin(email, password) {
 
+    let isValid = true;
+
+
     // Check whether email is empty.
     if (email.length === 0) {
 
-        showMessage("Please enter your email address.");
+        showFieldError(
+            emailInput,
+            "Please enter your email address."
+        );
 
-        markInvalid(emailInput);
+        isValid = false;
 
-        return false;
-    }
+    } else {
 
+        // Check email format.
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    // Check email format.
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
 
-    if (!emailPattern.test(email)) {
+            showFieldError(
+                emailInput,
+                "Please enter a valid email address."
+            );
 
-        showMessage("Please enter a valid email address.");
+            isValid = false;
 
-        markInvalid(emailInput);
+        } else if (email.length > 150) {
 
-        return false;
-    }
+            showFieldError(
+                emailInput,
+                "Email must not exceed 150 characters."
+            );
 
-
-    // Check maximum email length.
-    if (email.length > 150) {
-
-        showMessage("Email must not exceed 150 characters.");
-
-        markInvalid(emailInput);
-
-        return false;
+            isValid = false;
+        }
     }
 
 
     // Check whether password is empty.
     if (password.trim().length === 0) {
 
-        showMessage("Please enter your password.");
+        showFieldError(
+            passwordInput,
+            "Please enter your password."
+        );
 
-        markInvalid(passwordInput);
+        isValid = false;
 
-        return false;
+    } else if (password.length > 72) {
+
+        showFieldError(
+            passwordInput,
+            "Password must not exceed 72 characters."
+        );
+
+        isValid = false;
     }
 
 
-    // Check maximum password length.
-    if (password.length > 72) {
-
-        showMessage("Password must not exceed 72 characters.");
-
-        markInvalid(passwordInput);
-
-        return false;
-    }
-
-
-    // All validations passed.
-    return true;
+    return isValid;
 }
 
 
@@ -164,11 +222,8 @@ function redirectByRole(role) {
 // Listen for login form submission.
 loginForm.addEventListener("submit", async function(event) {
 
-    // Prevent normal HTML form submission.
     event.preventDefault();
 
-
-    // Prevent another request while login is processing.
     if (isSubmitting) {
         return;
     }
@@ -188,6 +243,8 @@ loginForm.addEventListener("submit", async function(event) {
     clearInvalid(emailInput);
 
     clearInvalid(passwordInput);
+
+    showMessage("");
 
 
     // Validate before sending a request.
@@ -246,10 +303,27 @@ loginForm.addEventListener("submit", async function(event) {
 
             if (error.validationErrors) {
 
-                const validationMessages =
-                    Object.values(error.validationErrors);
+                const validationErrors = error.validationErrors;
 
-                showMessage(validationMessages.join(". "));
+                if (validationErrors.email) {
+                    showFieldError(
+                        emailInput,
+                        validationErrors.email
+                    );
+                }
+
+                if (validationErrors.password) {
+                    showFieldError(
+                        passwordInput,
+                        validationErrors.password
+                    );
+                }
+
+                if (Object.keys(validationErrors).length === 0) {
+                    showMessage(
+                        "Please check your email and password."
+                    );
+                }
 
             } else {
 
@@ -290,7 +364,7 @@ loginForm.addEventListener("submit", async function(event) {
 });
 
 
-// Clear previous errors when the user edits the form.
+// Clear previous field errors when the user edits the form.
 loginForm.addEventListener("input", function(event) {
 
     const input = event.target;

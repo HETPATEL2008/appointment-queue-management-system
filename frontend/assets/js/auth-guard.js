@@ -2,39 +2,58 @@
 /*
  * auth-guard.js
  *
- * Describes the authentication state that the frontend
- * can verify with the CURRENT backend.
+ * Verifies authentication using the current backend.
  *
- * The backend does not currently provide an authenticated-user
- * endpoint such as GET /api/auth/me.
- *
- * Therefore, this file cannot reliably determine whether
- * the visitor is logged in.
- *
- * It does not read the HttpOnly accessToken cookie,
- * decode a token, trust browser storage, or redirect
- * based on a guessed role.
+ * GET /users/me returns the authenticated user's profile
+ * when a valid JWT cookie is present.
  */
+
+import { apiRequest } from "./api.js";
 
 
 /*
- * Checks whether frontend authentication can be verified.
- *
- * With the current backend, the answer is "not verifiable".
- * authenticated is null because the frontend does not know
- * either way.
- *
- * This is NOT a security guard and does not block access
- * to a dashboard.
+ * Checks whether the current user is authenticated.
  */
-export function checkAuthentication() {
+export async function checkAuthentication() {
 
-    return {
-        verified: false,
-        authenticated: null,
-        reason: "CURRENT_USER_ENDPOINT_NOT_AVAILABLE",
-        message:
-            "The backend does not currently provide an endpoint " +
-            "that confirms the authenticated user's identity."
-    };
+    try {
+
+        const response = await apiRequest("/users/me", {
+            method: "GET"
+        });
+
+        if (!response || !response.data) {
+
+            return {
+                verified: false,
+                authenticated: false,
+                reason: "INVALID_PROFILE_RESPONSE"
+            };
+        }
+
+        return {
+            verified: true,
+            authenticated: true,
+            user: response.data
+        };
+
+    } catch (error) {
+
+        if (error.status === 401 || error.status === 403) {
+
+            return {
+                verified: true,
+                authenticated: false,
+                reason: "UNAUTHORIZED"
+            };
+        }
+
+        // Network or server errors are not proof of logout.
+        return {
+            verified: false,
+            authenticated: null,
+            reason: "AUTHENTICATION_CHECK_FAILED",
+            message: error.message
+        };
+    }
 }
